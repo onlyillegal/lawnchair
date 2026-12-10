@@ -507,7 +507,7 @@ public class RecyclerViewFastScroller extends View {
         if (mPopupVisible != visible) {
             mPopupVisible = visible;
             if (shouldUseLetterFastScroller()) {
-                mRv.getLetterList().animate().alpha(visible ? 1f : 0f)
+                mRv.getLetterList().animate().alpha(visible ? 1f : 0.75f)
                         .setDuration(visible ? 200 : 150).start();
             } else {
                 mPopupView.animate().cancel();
