@@ -53,6 +53,7 @@ import app.lawnchair.preferences2.PreferenceManager2
 import app.lawnchair.preferences2.firstCached
 import app.lawnchair.theme.color.ColorOption
 import app.lawnchair.theme.color.tokens.ColorTokens
+import app.lawnchair.ui.preferences.components.ThemeChoice
 import com.android.launcher3.BaseActivity
 import com.android.launcher3.BuildConfig
 import com.android.launcher3.R
@@ -255,6 +256,9 @@ fun getFolderAnimDurationDelta(context: Context): Int {
 
 /** Apply Lawnchair custom allapps colour to the provided colour */
 private fun getAllAppsBaseColor(context: Context, defaultColor: Int): Int {
+    if (PreferenceManager.getInstance(context).launcherTheme.get() == ThemeChoice.AMOLED) {
+        return android.graphics.Color.BLACK
+    } 
     val prefs2 = PreferenceManager2.getInstance(context)
     val colorOptions: ColorOption = prefs2.appDrawerBackgroundColor.firstCached()
     val color = colorOptions.colorPreferenceEntry.lightColor.invoke(context)
@@ -265,6 +269,9 @@ private fun getAllAppsBaseColor(context: Context, defaultColor: Int): Int {
 /** Apply Lawnchair custom allapps opacity and colour to the provided colour */
 fun getAllAppsBackgroundColor(context: Context, defaultColor: Int): Int {
     val prefs = PreferenceManager.getInstance(context)
+    if (prefs.launcherTheme.get() == ThemeChoice.AMOLED) {
+        return android.graphics.Color.BLACK
+    }
     val userOpacity = prefs.drawerOpacity.get()
     return ColorUtils.setAlphaComponent(getAllAppsBaseColor(context, defaultColor), (userOpacity * 255).roundToInt())
 }
