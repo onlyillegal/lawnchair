@@ -368,7 +368,7 @@ public class AllAppsRecyclerView extends FastScrollRecyclerView {
         constraintTextViewsVertically(mLetterList, textViews);
         mLetterList.setVisibility(VISIBLE);
         // Set the alpha to 0 to avoid the letter list being shown when it shouldn't be.
-        mLetterList.setAlpha(0);
+        mLetterList.setAlpha(0.75f);
     }
 
     private void constraintTextViewsVertically(ConstraintLayout constraintLayout,
