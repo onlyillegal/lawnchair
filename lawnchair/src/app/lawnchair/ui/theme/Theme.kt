@@ -101,7 +101,16 @@ fun getColorScheme(darkTheme: Boolean): ColorScheme {
         ThemeProvider.INSTANCE.get(context).colorScheme
     }
 
-    return colorScheme.toComposeColorScheme(isDark = darkTheme)
+    val composeScheme = colorScheme.toComposeColorScheme(isDark = darkTheme)
+    val themeChoice by preferenceManager().launcherTheme.observeAsState()
+    return if (darkTheme && themeChoice == ThemeChoice.AMOLED) {
+        composeScheme.copy(
+            background = androidx.compose.ui.graphics.Color.Black,
+            surface = androidx.compose.ui.graphics.Color.Black,
+        )
+    } else {
+        composeScheme
+    }
 }
 
 private fun getPreviewColorScheme(darkTheme: Boolean) = if (darkTheme) {
@@ -117,7 +126,7 @@ val isSelectedThemeDark: Boolean
         val themeChoice by preferenceManager().launcherTheme.observeAsState()
         return when (themeChoice) {
             ThemeChoice.LIGHT -> false
-            ThemeChoice.DARK -> true
+            ThemeChoice.DARK, ThemeChoice.AMOLED -> true
             else -> isAutoThemeDark
         }
     }
